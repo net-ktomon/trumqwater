@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="TRUMQ Water — น้ำดื่มคุณภาพระดับพรีเมียมของไทย สะอาด มั่นใจ ทุกหยด ผลิตด้วยมาตรฐานสากล" />
+<title>TRUMQ Water — สะอาด มั่นใจ ทุกหยด</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+<link rel="stylesheet" href="css/fonts.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Cursor follow light -->
+<div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
+
+<!-- Page loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__drop">
+    <svg viewBox="0 0 40 56" width="48" height="64"><path d="M20 2 C20 2 38 26 38 38 A18 18 0 1 1 2 38 C2 26 20 2 20 2 Z"/></svg>
+  </div>
+  <div class="loader__brand">TRUMQ<span>WATER</span></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#hero" class="nav__logo" aria-label="TRUMQ Water หน้าแรก">
+      <span class="nav__logo-mark">
+        <svg viewBox="0 0 40 56" width="22" height="30"><path d="M20 2 C20 2 38 26 38 38 A18 18 0 1 1 2 38 C2 26 20 2 20 2 Z"/></svg>
+      </span>
+      <span class="nav__logo-text">TRUMQ<em>WATER</em></span>
+    </a>
+
+    <nav class="nav__menu" id="navMenu" aria-label="เมนูหลัก">
+      <a href="#hero" class="nav__link is-active">หน้าแรก</a>
+
+      <div class="nav__item has-sub">
+        <button class="nav__link nav__toggle">ผลิตภัณฑ์ <i class="caret"></i></button>
+        <div class="nav__sub">
+          <a href="#products">น้ำดื่ม TRUMQ</a>
+          <a href="#about">การควบคุมคุณภาพ</a>
+          <a href="#fda">ผลวิเคราะห์ประจำปี</a>
+        </div>
+      </div>
+
+      <a href="#rewards" class="nav__link">สินค้าแลกคะแนนสะสม</a>
+      <a href="#dealer" class="nav__link">โปรโมชั่น</a>
+      <a href="#branches" class="nav__link">ตัวแทนจำหน่าย</a>
+
+      <div class="nav__item has-sub">
+        <button class="nav__link nav__toggle">คลังความรู้ <i class="caret"></i></button>
+        <div class="nav__sub">
+          <a href="#knowledge">บทความ</a>
+          <a href="#knowledge">กฎหมายน้ำบริโภคในภาชนะบรรจุปิดสนิท</a>
+        </div>
+      </div>
+
+      <div class="nav__item has-sub">
+        <button class="nav__link nav__toggle">เกี่ยวกับเรา <i class="caret"></i></button>
+        <div class="nav__sub">
+          <a href="#about">น้ำดื่มทรัม</a>
+          <a href="#video">วิดีโอของเรา</a>
+          <a href="#footer">กิจกรรมเพื่อสังคม (CSR)</a>
+          <a href="#footer">ติดต่อเรา</a>
+        </div>
+      </div>
+
+      <a href="#group" class="nav__link">ธุรกิจในเครือ</a>
+    </nav>
+
+    <a href="#products" class="nav__cta btn btn--solid">สั่งซื้อน้ำดื่ม</a>
+
+    <button class="nav__burger" id="navBurger" aria-label="เปิดเมนู" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO (cinematic 3-slide carousel) ============ -->
+<section class="hero" id="hero">
+  <div class="hero__slides" id="heroSlides">
+
+    <!-- ---- Slide 1: Brand / Bottle ---- -->
+    <article class="hslide hslide--brand is-active" data-slide="0">
+      <canvas class="hero__water" id="waterCanvas" aria-hidden="true"></canvas>
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+      </div>
+
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <span class="eyebrow" data-anim style="--d:0">Premium Drinking Water · 2026</span>
+          <h1 class="hero__title">
+            <span class="line"><span data-anim style="--d:1">สะอาด มั่นใจ</span></span>
+            <span class="line"><span data-anim style="--d:2">ทุกหยด</span></span>
+          </h1>
+          <p class="hero__sub" data-anim style="--d:3">ผลิตด้วยมาตรฐานสากล ผ่านกระบวนการควบคุมคุณภาพทุกขั้นตอน เพื่อสุขภาพที่ดีของคุณและครอบครัว</p>
+          <div class="hero__cta" data-anim style="--d:4">
+            <a href="#products" class="btn btn--solid">สั่งซื้อน้ำดื่ม</a>
+            <a href="#about" class="btn btn--ghost">ดูมาตรฐานการผลิต</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-anim style="--d:2">
+          <div class="bottle" id="heroBottle">
+            <div class="bottle__glow"></div>
+            <div class="bottle__body">
+              <div class="bottle__cap"></div>
+              <div class="bottle__neck"></div>
+              <div class="bottle__label">
+                <span class="bottle__brand">TRUMQ</span>
+                <span class="bottle__brand-sub">WATER</span>
+              </div>
+              <div class="bottle__shine"></div>
+            </div>
+            <div class="bottle__reflection"></div>
+          </div>
+          <div class="hero__particles" id="heroParticles" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- Slide 2: Video background ---- -->
+    <article class="hslide hslide--video" data-slide="1">
+      <video class="hslide__video" id="heroVideo" muted loop playsinline preload="auto"
+             poster="https://trumqwater.com/assets/img/food-and-drug-symbol.png">
+        <source src="https://trumqwater.com/assets/video/wwater.mp4" type="video/mp4" />
+      </video>
+      <div class="hslide__scrim hslide__scrim--video"></div>
+      <div class="hero__inner container hero__inner--center">
+        <div class="hero__content hero__content--center">
+          <span class="eyebrow eyebrow--light" data-anim style="--d:0">มาตรฐานการผลิตระดับสากล</span>
+          <h1 class="hero__title hero__title--light">
+            <span class="line"><span data-anim style="--d:1">บริสุทธิ์ทุกขั้นตอน</span></span>
+            <span class="line"><span data-anim style="--d:2">RO · UV · OZONE</span></span>
+          </h1>
+          <p class="hero__sub hero__sub--light" data-anim style="--d:3">กรองด้วยระบบ Reverse Osmosis ฆ่าเชื้อด้วยรังสี UV และโอโซน เพื่อความสะอาดที่มั่นใจได้ในทุกหยด</p>
+          <div class="hero__cta" data-anim style="--d:4">
+            <a href="#video" class="btn btn--solid">ดูวิดีโอการผลิต</a>
+            <a href="#fda" class="btn btn--glass">การรับรอง อย.</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- Slide 3: Campaign image ---- -->
+    <article class="hslide hslide--campaign" data-slide="2">
+      <div class="hslide__img" id="heroCampaignImg" aria-hidden="true"></div>
+      <div class="hslide__scrim hslide__scrim--campaign"></div>
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <span class="eyebrow eyebrow--light" data-anim style="--d:0">โปรโมชั่นพิเศษ 2026</span>
+          <h1 class="hero__title hero__title--light">
+            <span class="line"><span data-anim style="--d:1">ราคาพิเศษเพียง</span></span>
+            <span class="line"><span data-anim style="--d:2" class="hero__price">39 บาท</span></span>
+          </h1>
+          <p class="hero__sub hero__sub--light" data-anim style="--d:3">จากปกติ 45 บาท · พร้อมสะสมคะแนนแลกของรางวัลสุดพิเศษ ทุกการสั่งซื้อ</p>
+          <div class="hero__cta" data-anim style="--d:4">
+            <a href="#products" class="btn btn--solid">สั่งซื้อเลย</a>
+            <a href="#rewards" class="btn btn--glass">ดูของรางวัล</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ---- Slide controls ---- -->
+  <button class="hero__arrow hero__arrow--prev" id="heroPrev" aria-label="สไลด์ก่อนหน้า">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button class="hero__arrow hero__arrow--next" id="heroNext" aria-label="สไลด์ถัดไป">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+
+  <div class="hero__dots" id="heroDots" role="tablist" aria-label="เลือกสไลด์">
+    <button class="hero__dot is-active" data-go="0" aria-label="สไลด์ 1"><i></i></button>
+    <button class="hero__dot" data-go="1" aria-label="สไลด์ 2"><i></i></button>
+    <button class="hero__dot" data-go="2" aria-label="สไลด์ 3"><i></i></button>
+  </div>
+
+  <a href="#about" class="hero__scroll" aria-label="เลื่อนลง">
+    <span class="hero__scroll-dot"></span>
+    <span class="hero__scroll-txt">เลื่อนเพื่อสำรวจ</span>
+  </a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">เกี่ยวกับเรา</span>
+      <h2 class="section__title">น้ำดื่มทรัม สะอาด สดชื่น</h2>
+      <p class="section__lead">น้ำดื่มทรัม ผู้ผลิตน้ำดื่มบรรจุขวดแบบปิดสนิท ผลิตโดย บริษัท พิธานพาณิชย์ จำกัด สาขาสุขสวัสดิ์ ให้ความสำคัญในเรื่องความสะอาดและสุขอนามัยทุกขั้นตอนการผลิต พร้อมบันทึกตรวจสอบเป็นประจำอยู่เสมอ</p>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__col about__col--left">
+        <article class="feature reveal reveal--left" data-i="0">
+          <span class="feature__num">01</span>
+          <span class="feature__icon" data-icon="ro"></span>
+          <h3>Reverse Osmosis</h3>
+          <p>ผ่านกรรมวิธีการกรองด้วยระบบ RO ละเอียดถึงระดับโมเลกุล</p>
+        </article>
+        <article class="feature reveal reveal--left" data-i="1">
+          <span class="feature__num">02</span>
+          <span class="feature__icon" data-icon="quality"></span>
+          <h3>มาตรฐานการผลิต</h3>
+          <p>ใส่ใจทุกขั้นตอนการผลิต สะอาด ได้มาตรฐานสากล</p>
+        </article>
+      </div>
+
+      <div class="about__center reveal reveal--zoom">
+        <div class="about__center-glow"></div>
+        <img class="about__hero-img" src="assets/why-choose-us.png"
+             alt="ทำไมต้องเลือกน้ำดื่ม TRUMQ" />
+      </div>
+
+      <div class="about__col about__col--right">
+        <article class="feature reveal reveal--right" data-i="2">
+          <span class="feature__num">03</span>
+          <span class="feature__icon" data-icon="uv"></span>
+          <h3>UV &amp; Ozone</h3>
+          <p>ฆ่าเชื้อด้วยแสงรังสีอัลตราไวโอเลต (UV) และโอโซน (OZONE)</p>
+        </article>
+        <article class="feature reveal reveal--right" data-i="3">
+          <span class="feature__num">04</span>
+          <span class="feature__icon" data-icon="recycle"></span>
+          <h3>รักษ์สิ่งแวดล้อม</h3>
+          <p>มีการรีไซเคิล ไม่ทำลายสิ่งแวดล้อม เพื่อความยั่งยืน</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FDA ============ -->
+<section class="fda section" id="fda">
+  <div class="container fda__inner">
+    <div class="fda__badge reveal reveal--zoom">
+      <img src="https://trumqwater.com/assets/img/food-and-drug-symbol.png" alt="สัญลักษณ์ อย." loading="lazy" />
+      <div class="fda__shine"></div>
+    </div>
+    <div class="fda__content reveal reveal--right">
+      <span class="eyebrow">การรับรองคุณภาพ</span>
+      <h2 class="section__title">ได้รับการรับรองจาก อย.</h2>
+      <p class="section__lead">การรับรองจากสำนักงานคณะกรรมการอาหารและยา (Food and Drug Administration) กระทรวงสาธารณสุข</p>
+      <div class="fda__no">
+        <span>เลข อย.</span>
+        <strong>11-2-02166-6-0001</strong>
+      </div>
+      <div class="fda__trust">
+        <span class="trust-badge">GMP</span>
+        <span class="trust-badge">HACCP</span>
+        <span class="trust-badge">FDA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="videosec section" id="video">
+  <div class="container">
+    <div class="section__head reveal center">
+      <span class="eyebrow">Cinematic</span>
+      <h2 class="section__title">สัมผัสความบริสุทธิ์ในทุกการเคลื่อนไหว</h2>
+    </div>
+  </div>
+  <div class="videosec__frame reveal">
+    <video id="cinematicVideo" muted loop playsinline poster="">
+      <source src="https://trumqwater.com/assets/video/wwater.mp4" type="video/mp4" />
+    </video>
+    <button class="videosec__play" id="videoPlay" aria-label="เล่นวิดีโอ">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products section" id="products">
+  <div class="container">
+    <div class="section__head center reveal">
+      <span class="eyebrow">ผลิตภัณฑ์</span>
+      <h2 class="section__title">ผลิตภัณฑ์ของเรา</h2>
+    </div>
+
+    <div class="products__grid">
+      <article class="product reveal reveal--left">
+        <div class="product__wave"></div>
+        <div class="product__media">
+          <div class="product__bottle product__bottle--sm"><span>350<em>ml</em></span></div>
+        </div>
+        <h3 class="product__name">น้ำดื่มบรรจุขวด 350 มล.</h3>
+        <p class="product__pack">12 ขวด / แพ็ก</p>
+        <div class="product__price"><s>45</s><strong>39</strong><span>บาท</span></div>
+        <a href="#" class="btn btn--solid btn--full">สั่งซื้อน้ำดื่ม ทรัม</a>
+      </article>
+
+      <article class="product reveal reveal--zoom product--featured">
+        <div class="product__wave"></div>
+        <div class="product__tag">ขายดี</div>
+        <div class="product__media">
+          <div class="product__bottle product__bottle--md"><span>600<em>ml</em></span></div>
+        </div>
+        <h3 class="product__name">น้ำดื่มบรรจุขวด 600 มล.</h3>
+        <p class="product__pack">12 ขวด / แพ็ก</p>
+        <div class="product__price"><s>45</s><strong>39</strong><span>บาท</span></div>
+        <a href="#" class="btn btn--solid btn--full">สั่งซื้อน้ำดื่ม ทรัม</a>
+      </article>
+
+      <article class="product reveal reveal--right">
+        <div class="product__wave"></div>
+        <div class="product__media">
+          <div class="product__bottle product__bottle--lg"><span>1.5<em>L</em></span></div>
+        </div>
+        <h3 class="product__name">น้ำดื่มบรรจุขวด 1,500 มล.</h3>
+        <p class="product__pack">6 ขวด / แพ็ก</p>
+        <div class="product__price"><s>45</s><strong>39</strong><span>บาท</span></div>
+        <a href="#" class="btn btn--solid btn--full">สั่งซื้อน้ำดื่ม ทรัม</a>
+      </article>
+    </div>
+
+    <p class="products__line reveal">สั่งซื้อผ่าน Line: <strong>@trumqdrinkingwater</strong></p>
+  </div>
+</section>
+
+<!-- ============ BRANCHES ============ -->
+<section class="branches section" id="branches">
+  <div class="container">
+    <div class="section__head center reveal">
+      <span class="eyebrow">เครือข่ายสาขา</span>
+      <h2 class="section__title">สนใจสั่งซื้อได้ที่ศูนย์บริการพิธานพาณิชย์ 6 สาขา</h2>
+    </div>
+
+    <div class="branches__layout">
+      <div class="branches__map" id="branchMap">
+        <div class="branches__map-hint"><i></i><span id="branchMapName">เลือกสาขาเพื่อดูแผนที่</span></div>
+        <div class="branches__frame" id="branchMapLeaflet" role="application" aria-label="แผนที่สาขา TRUMQ"></div>
+      </div>
+
+      <div class="branches__list" id="branchList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEALER PROGRAM ============ -->
+<section class="dealer section" id="dealer">
+  <div class="container">
+    <div class="dealer__card reveal reveal--zoom">
+      <div class="dealer__banner">
+        <img src="https://www.phithan-toyota.com/th/uploads/manage_slide/4656556566556.png" alt="โปรโมชั่นตัวแทนจำหน่าย" loading="lazy" />
+        <div class="dealer__overlay"></div>
+      </div>
+      <div class="dealer__body">
+        <span class="eyebrow">โอกาสทางธุรกิจ</span>
+        <h2 class="section__title">สนใจเป็นตัวแทนจำหน่าย</h2>
+        <p class="section__lead">ร่วมเป็นส่วนหนึ่งของเครือข่ายตัวแทนจำหน่ายน้ำดื่ม TRUMQ และเติบโตไปพร้อมกันกับแบรนด์คุณภาพมาตรฐานสากล</p>
+        <a href="#" class="btn btn--solid">สมัครเป็นตัวแทนจำหน่าย</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEALER GALLERY ============ -->
+<section class="gallery section" id="gallery">
+  <div class="container">
+    <div class="section__head center reveal">
+      <span class="eyebrow">พันธมิตร</span>
+      <h2 class="section__title">ตัวแทนจำหน่ายของเรา</h2>
+    </div>
+    <div class="gallery__grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ============ REWARDS ============ -->
+<section class="rewards section" id="rewards">
+  <div class="container">
+    <div class="rewards__panel reveal">
+      <div class="rewards__head">
+        <div class="rewards__intro">
+          <span class="rewards__kicker">TRUMQ REWARDS</span>
+          <h2 class="rewards__title">สะสมคะแนน แลกของรางวัลสุดพิเศษ</h2>
+          <p class="rewards__sub">สะสมคะแนนจากการซื้อน้ำดื่ม TRUMQ เพื่อแลกรับของรางวัลสุดพรีเมียมมากมาย ยิ่งดื่ม ยิ่งคุ้ม</p>
+        </div>
+        <a href="#" class="rewards__check">
+          เช็คคะแนนสะสม
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="8" r="5"/><path d="M9 12.5L7.5 21l4.5-2.5 4.5 2.5-1.5-8.5"/></svg>
+        </a>
+      </div>
+
+      <div class="rewards__grid" id="rewardsGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KNOWLEDGE ============ -->
+<section class="knowledge section" id="knowledge">
+  <div class="container">
+    <div class="section__head center reveal">
+      <span class="eyebrow">คลังความรู้</span>
+      <h2 class="section__title">บทความน่ารู้</h2>
+    </div>
+    <div class="knowledge__grid">
+      <a class="article reveal reveal--blur" href="https://trumqwater.com/blog/how-to-check-fda-registration-number" target="_blank" rel="noopener">
+        <div class="article__thumb article__thumb--1"><span>อย.</span></div>
+        <div class="article__body">
+          <span class="article__cat">ความรู้ทั่วไป</span>
+          <h3>3 ขั้นตอนง่ายๆ ในการตรวจสอบ เลข อย. ด้วยตัวเอง</h3>
+          <span class="article__more">อ่านบทความ →</span>
+        </div>
+      </a>
+      <a class="article reveal reveal--blur" href="https://trumqwater.com/blog/what-happens-if-you-leave-a-water-bottle-in-your-car" target="_blank" rel="noopener">
+        <div class="article__thumb article__thumb--2"><span>☀️</span></div>
+        <div class="article__body">
+          <span class="article__cat">สุขภาพ</span>
+          <h3>จะเกิดอะไรขึ้น? ถ้าทิ้งขวดน้ำไว้ในรถ!</h3>
+          <span class="article__more">อ่านบทความ →</span>
+        </div>
+      </a>
+      <a class="article reveal reveal--blur" href="https://trumqwater.com/blog/stress-relieving-foods" target="_blank" rel="noopener">
+        <div class="article__thumb article__thumb--3"><span>🥗</span></div>
+        <div class="article__body">
+          <span class="article__cat">ไลฟ์สไตล์</span>
+          <h3>10 อาหารแก้เครียด ที่ควรมีติดบ้านไว้ ยิ่งกินยิ่งผ่อนคลาย!</h3>
+          <span class="article__more">อ่านบทความ →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHITHAN GROUP ============ -->
+<section class="group section" id="group">
+  <div class="container">
+    <div class="section__head center reveal">
+      <span class="eyebrow">Phithan Group</span>
+      <h2 class="section__title">ธุรกิจในเครือ</h2>
+    </div>
+  </div>
+  <div class="group__marquee reveal">
+    <div class="group__track" id="groupTrack"></div>
+  </div>
+</section>
+
+<!-- ============ CAR CONDITION ============ -->
+<section class="carcond section" id="carcond">
+  <div class="container">
+    <a class="carcond__banner reveal" href="#">
+      <img src="https://phithan-toyota.com/th/images/buy-car-click.png" alt="โปรโมชั่นรถยนต์" loading="lazy" />
+      <div class="carcond__overlay"></div>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="footer">
+  <div class="footer__wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,40 C240,100 480,0 720,40 C960,80 1200,10 1440,50 L1440,120 L0,120 Z"/></svg>
+  </div>
+  <div class="container footer__inner">
+    <div class="footer__brand reveal">
+      <div class="nav__logo-text footer__logo">TRUMQ<em>WATER</em></div>
+      <p>น้ำดื่มคุณภาพสูง ผลิตด้วยมาตรฐานสากล เพื่อสุขภาพที่ดีของคุณและครอบครัว</p>
+      <div class="footer__certs">
+        <span class="trust-badge">GMP</span>
+        <span class="trust-badge">HACCP</span>
+        <span class="trust-badge">FDA</span>
+      </div>
+    </div>
+
+    <div class="footer__col reveal">
+      <h4>บริษัท</h4>
+      <a href="#about">เกี่ยวกับเรา</a>
+      <a href="#gallery">ลูกค้าของเรา</a>
+      <a href="#footer">CSR</a>
+      <a href="#footer">ติดต่อเรา</a>
+    </div>
+    <div class="footer__col reveal">
+      <h4>ผลิตภัณฑ์</h4>
+      <a href="#products">น้ำดื่ม TRUMQ</a>
+      <a href="#about">ควบคุมคุณภาพ</a>
+      <a href="#fda">ผลวิเคราะห์</a>
+    </div>
+    <div class="footer__col reveal">
+      <h4>คลังความรู้</h4>
+      <a href="#knowledge">บทความ</a>
+      <a href="#knowledge">กฎหมายน้ำดื่ม</a>
+    </div>
+
+    <div class="footer__col footer__contact reveal">
+      <h4>ติดต่อ</h4>
+      <a href="tel:0626782295">062-678-2295</a>
+      <span>สมุทรปราการ</span>
+      <span>จันทร์ - เสาร์</span>
+      <div class="footer__btns">
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">Google Maps</a>
+        <a href="#products" class="btn btn--solid btn--sm">สั่งซื้อน้ำดื่ม</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__affiliate reveal">
+    <span>Toyota</span><span>Taxi</span><span>Badminton</span><span>Parts</span><span>Used Car</span><span>Shop2Fun</span>
+  </div>
+
+  <div class="footer__copy">© 2026 บริษัท ทรัม คิว น้ำดื่ม จำกัด — All rights reserved.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
