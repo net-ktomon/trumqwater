@@ -1,0 +1,49 @@
+/* ============================================================
+   TRUMQ Water — Fonts
+   Heading: LINE Seed Sans TH / LINE Seed Sans (EN)
+   Body:    Google Sans Thai / Google Sans (Product Sans) + Noto fallback
+   ============================================================ */
+
+/* ---- LINE Seed Sans TH (headings, Thai) ---- */
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  font-weight: 400; font-style: normal; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans-th@1.0.1/LINESeedSansTH_Rg.ttf") format("truetype");
+}
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  font-weight: 700; font-style: normal; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans-th@1.0.1/LINESeedSansTH_Bd.ttf") format("truetype");
+}
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  font-weight: 800; font-style: normal; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans-th@1.0.1/LINESeedSansTH_XBd.ttf") format("truetype");
+}
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  font-weight: 900; font-style: normal; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans-th@1.0.1/LINESeedSansTH_He.ttf") format("truetype");
+}
+
+/* ---- LINE Seed Sans (headings / numerals, Latin) ---- */
+@font-face {
+  font-family: "LINE Seed Sans";
+  font-weight: 400; font-style: normal; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans@1.1.1/LINESeedSans_Rg.ttf") format("truetype");
+}
+@font-face {
+  font-family: "LINE Seed Sans";
+  font-weight: 700; font-style: normal; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans@1.1.1/LINESeedSans_Bd.ttf") format("truetype");
+}
+@font-face {
+  font-family: "LINE Seed Sans";
+  font-weight: 800; font-style: normal; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans@1.1.1/LINESeedSans_XBd.ttf") format("truetype");
+}
+@font-face {
+  font-family: "LINE Seed Sans";
+  font-weight: 900; font-style: normal; font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/line-seed-sans@1.1.1/LINESeedSans_He.ttf") format("truetype");
+}
